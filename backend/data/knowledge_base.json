@@ -1,0 +1,100 @@
+{
+    "status": "success",
+    "documents_processed": 1,
+    "pages_processed": 1,
+    "chunks_created": 7,
+    "sections_detected": [
+        "Certifications",
+        "Education",
+        "Experience",
+        "Professional Summary",
+        "Projects",
+        "Technical Skills"
+    ],
+    "chunks": [
+        {
+            "id": "14e36cd9-eeb6-5834-a387-f05d16544567",
+            "source": "resume.pdf",
+            "page_number": 1,
+            "section": "Professional Summary",
+            "content": "Computer Science and Artificial Intelligence graduate (2026) with a strong interest in generative AI, agentic AI and\nintelligent systems. Built an AI incident response agent and an LLM-powered feedback platform using Python, FastAPI,\nLarge Language Models (LLMs), RAG and LangChain through academic projects and a web development internship.\nCurious, research-minded and eager to experiment, collaborate and learn.",
+            "metadata": {
+                "chunk_index": 0,
+                "character_count": 414,
+                "source_type": "resume"
+            }
+        },
+        {
+            "id": "a5f21ff3-61c7-5286-bcd0-7bfa25c68fd2",
+            "source": "resume.pdf",
+            "page_number": 1,
+            "section": "Technical Skills",
+            "content": "Programming Languages: Python, SQL, JavaScript, Java, Object-Oriented Programming\nAI & Machine Learning: Machine Learning, NLP, Generative AI, Large Language Models (LLMs), RAG\nAgentic AI: Agentic AI, AI Agents, LangChain, Groq LLM, Memory Retrieval\nSoftware Engineering: REST APIs, FastAPI, JWT Authentication, Role-Based Access Control, Debugging\nDatabases & Data: SQL, PostgreSQL, MongoDB, MySQL, SQLite, NumPy, Pandas\nFrontend Development: React.js, HTML5, CSS3, Node.js\nTools & DevOps: Git, GitHub, GitHub Actions, Docker, Pytest, Vercel, Render\nSoft Skills: Analytical Thinking, Problem Solving, Collaboration, Communication, Initiative, Continuous Learning",
+            "metadata": {
+                "chunk_index": 0,
+                "character_count": 663,
+                "source_type": "resume"
+            }
+        },
+        {
+            "id": "4b9a2318-ae08-583a-b14f-a9ea2b1739b1",
+            "source": "resume.pdf",
+            "page_number": 1,
+            "section": "Experience",
+            "content": "Zidio Development — Web Development Intern Aug 2026 – Nov 2026 | Remote\n• Built and updated backend features and REST APIs for web applications using Python and FastAPI.\n• Used Git and GitHub for version control and GitHub Actions to run automated tests.\n• Debugged backend issues with the team and wrote clear technical documentation.\n• Collaborated in a fast-paced Agile team, turning feature requirements into working code.",
+            "metadata": {
+                "chunk_index": 0,
+                "character_count": 426,
+                "source_type": "resume"
+            }
+        },
+        {
+            "id": "55a6bb15-4fd7-50f1-8c0a-d4c5599231a0",
+            "source": "resume.pdf",
+            "page_number": 1,
+            "section": "Projects",
+            "content": "IncidentPilot AI – Memory-Powered AI Incident Response Agent\n• Developed a memory-powered agentic AI system that retrieves historical incident resolutions to generate context-aware\nincident response recommendations.\n• Integrated Hindsight memory retrieval with Groq LLM to generate evidence-grounded responses and support\noperational decision-making.\n• Implemented a continuous feedback workflow that stores resolved incidents as reusable operational knowledge.\n• Built FastAPI-based REST endpoints with interactive API documentation and deployed the application on Vercel and\nRender.\nProject LOOP – AI Customer Feedback Intelligence Platform",
+            "metadata": {
+                "chunk_index": 0,
+                "character_count": 642,
+                "source_type": "resume"
+            }
+        },
+        {
+            "id": "2ea5ca8e-a603-5486-8805-a1a8bd96864c",
+            "source": "resume.pdf",
+            "page_number": 1,
+            "section": "Projects",
+            "content": "oyed the application on Vercel and\nRender.\nProject LOOP – AI Customer Feedback Intelligence Platform\n• Developed an AI-powered feedback platform using NLP for automated sentiment analysis, theme classification and\ncustomer insight generation.\n• Implemented an LLM-powered assistant with deterministic fallback mechanisms for reliable responses.\n• Designed a multi-tenant workspace foundation with JWT authentication and basic role-based access control.\n• Built FastAPI REST APIs, interactive analytics dashboards and automated Voice-of-Customer reports; deployed on\nVercel and Render.",
+            "metadata": {
+                "chunk_index": 1,
+                "character_count": 584,
+                "source_type": "resume"
+            }
+        },
+        {
+            "id": "56f4c99d-0128-525e-9abb-a83741b1110c",
+            "source": "resume.pdf",
+            "page_number": 1,
+            "section": "Education",
+            "content": "Loyola Academy — B.Sc. Computer Science & Artificial Intelligence 2023 – 2026\nAggregate: 90% | Secunderabad, India",
+            "metadata": {
+                "chunk_index": 0,
+                "character_count": 114,
+                "source_type": "resume"
+            }
+        },
+        {
+            "id": "c6938e4a-a50c-5392-87c3-492894aa36b9",
+            "source": "resume.pdf",
+            "page_number": 1,
+            "section": "Certifications",
+            "content": "• Introduction to Agent Skills — Anthropic\n• Artificial Intelligence Fundamentals — IBM SkillsBuild\n• Python using AI — AI for Techies\n• Basics of Python — Unianthena\n• Java Full Stack — Loyola Academy",
+            "metadata": {
+                "chunk_index": 0,
+                "character_count": 201,
+                "source_type": "resume"
+            }
+        }
+    ]
+}
