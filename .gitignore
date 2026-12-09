@@ -1,0 +1,62 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+.next-cache/
+*.tsbuildinfo
+
+# Build directories
+dist/
+build/
+
+# Local vector database
+backend/data/vector_store/
+
+# Private source documents
+backend/data/documents/*.pdf
+backend/data/knowledge_base.json
+
+# Logs
+*.log
+logs/
+
+# Deployment configuration
+.vercel/
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+
+# Test coverage
+coverage/
+.coverage
+htmlcov/

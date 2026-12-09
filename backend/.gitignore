@@ -1,0 +1,25 @@
+.env
+.env.local
+
+.venv/
+venv/
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+data/vector_store/
+data/documents/*.pdf
+
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Generated knowledge base
+data/knowledge_base.json
