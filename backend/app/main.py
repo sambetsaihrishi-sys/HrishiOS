@@ -17,8 +17,13 @@ from app.core.rate_limiter import limiter
 from app.rag.vector_store import get_vector_store
 
 
+# ======================================================
+# APPLICATION LIFESPAN
+# ======================================================
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+
     logger.info(
         "Starting %s",
         settings.app_name,
@@ -27,6 +32,11 @@ async def lifespan(app: FastAPI):
     logger.info(
         "Environment: %s",
         settings.app_env,
+    )
+
+    logger.info(
+        "Configured frontend URL: %s",
+        settings.frontend_url,
     )
 
     try:
@@ -41,6 +51,10 @@ async def lifespan(app: FastAPI):
             "HrishiOS backend stopped."
         )
 
+
+# ======================================================
+# FASTAPI APPLICATION
+# ======================================================
 
 app = FastAPI(
     title=settings.app_name,
@@ -68,7 +82,9 @@ app = FastAPI(
 )
 
 
-# Rate limiting
+# ======================================================
+# API RATE LIMITING
+# ======================================================
 
 app.state.limiter = limiter
 
@@ -78,27 +94,9 @@ app.add_exception_handler(
 )
 
 
-# CORS
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        settings.frontend_url,
-    ],
-    allow_credentials=False,
-    allow_methods=[
-        "GET",
-        "POST",
-        "DELETE",
-    ],
-    allow_headers=[
-        "Content-Type",
-        "Authorization",
-    ],
-)
-
-
-# Host validation for local development
+# ======================================================
+# HOST VALIDATION
+# ======================================================
 
 if settings.app_env == "development":
     app.add_middleware(
@@ -111,7 +109,60 @@ if settings.app_env == "development":
     )
 
 
-# Routes
+# ======================================================
+# CORS CONFIGURATION
+# ======================================================
+
+allowed_origins = [
+    "https://hrishi-os-plum.vercel.app",
+    settings.frontend_url.strip().rstrip("/"),
+]
+
+# Allow local frontend connections during development.
+
+if settings.app_env == "development":
+    allowed_origins.extend([
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3001",
+    ])
+
+# Remove duplicate and empty origins.
+
+allowed_origins = sorted({
+    origin
+    for origin in allowed_origins
+    if origin
+})
+
+logger.info(
+    "Allowed CORS origins: %s",
+    allowed_origins,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=False,
+    allow_methods=[
+        "GET",
+        "POST",
+        "DELETE",
+        "OPTIONS",
+        "HEAD",
+    ],
+    allow_headers=[
+        "Content-Type",
+        "Authorization",
+    ],
+    max_age=3600,
+)
+
+
+# ======================================================
+# API ROUTES
+# ======================================================
 
 app.include_router(
     health_router,
@@ -124,11 +175,17 @@ app.include_router(
 )
 
 
+# ======================================================
+# ROOT ENDPOINT
+# ======================================================
+
 @app.get("/", tags=["Root"])
+@app.head("/", include_in_schema=False)
 async def root():
     return {
         "application": settings.app_name,
         "version": settings.app_version,
         "status": "online",
+        "environment": settings.app_env,
         "health": "/api/v1/health/",
     }
