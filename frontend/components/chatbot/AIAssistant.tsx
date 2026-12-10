@@ -142,7 +142,7 @@ export default function AIAssistant() {
 
     const timeout = window.setTimeout(() => {
       controller.abort();
-    }, 45000);
+    }, 120000);
 
     const userMessage: ChatMessage = {
       id: crypto.randomUUID(),

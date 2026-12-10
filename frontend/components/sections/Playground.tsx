@@ -90,7 +90,7 @@ export default function Playground() {
 
     const timeout = window.setTimeout(() => {
       controller.abort();
-    }, 45000);
+    }, 120000);
 
     try {
       const response = await sendChatMessage(
@@ -261,7 +261,8 @@ export default function Playground() {
               className="animate-spin text-indigo-400"
             />
 
-            Processing AI request...
+            Processing AI request. The first request may take
+            longer if the server is waking up...
           </div>
         )}
 

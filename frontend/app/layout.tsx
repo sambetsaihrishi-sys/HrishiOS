@@ -4,6 +4,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import AIAssistant from "@/components/chatbot/AIAssistant";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import "./globals.css";
 
@@ -103,17 +105,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Navbar />
+<body
+  className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+>
+  <Navbar />
 
-        {children}
+  {children}
 
-        <Footer />
+  <Footer />
 
-        <AIAssistant />
-      </body>
+  <AIAssistant />
+
+  <Analytics />
+
+  <SpeedInsights />
+</body>
     </html>
   );
 }
